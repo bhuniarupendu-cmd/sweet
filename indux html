@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rupendu Design | Ideas • Visuals • Better Brands</title>
+  <style>
+    /* --- CSS RESET & VARIABLES --- */
+    :root {
+      --bg-dark: #0B0F17;
+      --bg-card: #151C28;
+      --accent-blue: #0066FF;
+      --accent-cyan: #00D2FF;
+      --text-main: #F8FAFC;
+      --text-muted: #94A3B8;
+      --border-color: rgba(255, 255, 255, 0.08);
+      --gradient-brand: linear-gradient(135deg, #0066FF 0%, #00D2FF 100%);
+      --gradient-dark: linear-gradient(180deg, #0B0F17 0%, #151C28 100%);
+      --font-main: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: var(--bg-dark);
+      color: var(--text-main);
+      font-family: var(--font-main);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* --- TYPOGRAPHY & BUTTONS --- */
+    h1, h2, h3 {
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .gradient-text {
+      background: var(--gradient-brand);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.85rem 1.8rem;
+      border-radius: 8px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--gradient-brand);
+      color: #fff;
+      box-shadow: 0 4px 20px rgba(0, 102, 255, 0.35);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 25px rgba(0, 210, 255, 0.45);
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--border-color);
+      color: var(--text-main);
+    }
+
+    .btn-outline:hover {
+      border-color: var(--accent-cyan);
+      background: rgba(0, 210, 255, 0.05);
+    }
+
+    /* --- HEADER / NAVBAR --- */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 1000;
+      background: rgba(11, 15, 23, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1.2rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-mark {
+      width: 36px;
+      height: 36px;
+      background: linear-gradient(135deg, #1E293B 40%, var(--accent-blue) 100%);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 1.2rem;
+      color: #fff;
+      box-shadow: 0 0 15px rgba(0, 102, 255, 0.4);
+    }
+
+    .logo-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .logo-title {
+      font-size: 1.1rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      line-height: 1;
+    }
+
+    .logo-subtitle {
+      font-size: 0.55rem;
+      letter-spacing: 3px;
+      color: var(--text-muted);
+      margin-top: 3px;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 2rem;
+      list-style: none;
+    }
+
+    .nav-links a {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover {
+      color: var(--accent-cyan);
+    }
+
+    /* --- HERO SECTION --- */
+    .hero {
+      padding: 10rem 2rem 6rem;
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .hero-tagline {
+      display: inline-block;
+      padding: 0.4rem 1rem;
+      background: rgba(0, 102, 255, 0.1);
+      border: 1px solid rgba(0, 210, 255, 0.2);
+      border-radius: 30px;
+      font-size: 0.8rem;
+      letter-spacing: 2px;
+      color: var(--accent-cyan);
+      margin-bottom: 1.5rem;
+      text-transform: uppercase;
+    }
+
+    .hero h1 {
+      font-size: 3.5rem;
+      line-height: 1.1;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero p {
+      font-size: 1.15rem;
+      color: var(--text-muted);
+      margin-bottom: 2.5rem;
+      max-width: 540px;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 1rem;
+    }
+
+    .hero-graphic {
+      position: relative;
+      width: 100%;
+      height: 380px;
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+
+    .hero-graphic-glow {
+      position: absolute;
+      width: 200px;
+      height: 200px;
+      background: var(--accent-blue);
+      filter: blur(80px);
+      border-radius: 50%;
+      opacity: 0.5;
+    }
+
+    .hero-card-badge {
+      position: relative;
+      z-index: 2;
+      text-align: center;
+      padding: 2rem;
+      background: rgba(21, 28, 40, 0.7);
+      backdrop-filter: blur(10px);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+    }
+
+    /* --- PORTFOLIO SECTION --- */
+    .portfolio-section {
+      padding: 6rem 2rem;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .section-title {
+      text-align: center;
+      max-width: 600px;
+      margin: 0 auto 4rem;
+    }
+
+    .section-title h2 {
+      font-size: 2.2rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .section-title p {
+      color: var(--text-muted);
+    }
+
+    .portfolio-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 2rem;
+    }
+
+    .portfolio-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: all 0.3s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .portfolio-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--accent-cyan);
+      box-shadow: 0 10px 30px rgba(0, 102, 255, 0.15);
+    }
+
+    .portfolio-image-wrapper {
+      position: relative;
+      width: 100%;
+      height: 280px;
+      overflow: hidden;
+      background: #000;
+    }
+
+    .portfolio-image-wrapper img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .portfolio-card:hover .portfolio-image-wrapper img {
+      transform: scale(1.05);
+    }
+
+    .portfolio-info {
+      padding: 1.5rem;
+    }
+
+    .portfolio-category {
+      font-size: 0.75rem;
+      letter-spacing: 2px;
+      color: var(--accent-cyan);
+      text-transform: uppercase;
+      margin-bottom: 0.4rem;
+    }
+
+    .portfolio-info h3 {
+      font-size: 1.3rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .portfolio-info p {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+    }
+
+    /* --- FOOTER CTA --- */
+    .cta-section {
+      padding: 6rem 2rem;
+      text-align: center;
+      background: radial-gradient(circle at center, rgba(0, 102, 255, 0.15) 0%, transparent 70%);
+      border-top: 1px solid var(--border-color);
+    }
+
+    .cta-container {
+      max-width: 700px;
+      margin: 0 auto;
+    }
+
+    .cta-container h2 {
+      font-size: 2.5rem;
+      margin-bottom: 1.2rem;
+    }
+
+    footer {
+      border-top: 1px solid var(--border-color);
+      padding: 2rem;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding-top: 8rem;
+      }
+      .portfolio-grid {
+        grid-template-columns: 1fr;
+      }
+      .nav-links {
+        display: none;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVBAR -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="logo-box">
+        <div class="logo-mark">RD</div>
+        <div class="logo-text">
+          <span class="logo-title">RUPENDU</span>
+          <span class="logo-subtitle">DESIGN</span>
+        </div>
+      </a>
+      <ul class="nav-links">
+        <li><a href="#work">Portfolio</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <a href="#contact" class="btn btn-primary">Hire Us</a>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <div>
+      <span class="hero-tagline">Ideas • Visuals • Better Brands</span>
+      <h1>Crafting iconic <span class="gradient-text">visual campaigns & branding.</span></h1>
+      <p>Rupendu Design delivers high-converting marketing collateral, social media creative, retail branding, and print designs for leading brands.</p>
+      <div class="hero-actions">
+        <a href="#work" class="btn btn-primary">View Portfolio</a>
+        <a href="#contact" class="btn btn-outline">Start Project</a>
+      </div>
+    </div>
+    <div class="hero-graphic">
+      <div class="hero-graphic-glow"></div>
+      <div class="hero-card-badge">
+        <h3 class="gradient-text" style="font-size: 2rem; margin-bottom: 0.5rem;">RUPENDU</h3>
+        <p style="letter-spacing: 4px; font-size: 0.75rem; color: var(--text-muted);">DESIGN STUDIO</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- PORTFOLIO SECTION -->
+  <section class="portfolio-section" id="work">
+    <div class="section-title">
+      <h2>Featured Works</h2>
+      <p>A selection of brand campaigns, social media visuals, and print collateral created for top client accounts.</p>
+    </div>
+
+    <div class="portfolio-grid">
+
+      <!-- PROJECT 1: AMUL -->
+      <div class="portfolio-card">
+        <div class="portfolio-image-wrapper">
+          <img src="AMUL Banner.png" alt="Amul Campaign Design">
+        </div>
+        <div class="portfolio-info">
+          <div class="portfolio-category">FMCG • Social Media & Banners</div>
+          <h3>Amul Creative Campaign</h3>
+          <p>Product feature ads, festive posts, and visual designs created for Amul Cheese, Taaza Milk, and Choco Berg.</p>
+        </div>
+      </div>
+
+      <!-- PROJECT 2: AARANYA JEWELS -->
+      <div class="portfolio-card">
+        <div class="portfolio-image-wrapper">
+          <img src="akshay tritiya jewellery banner.png" alt="Aaranya Jewels Campaign">
+        </div>
+        <div class="portfolio-info">
+          <div class="portfolio-category">Luxury Retail • Branding</div>
+          <h3>Aaranya Jewels — Akshay Tritiya</h3>
+          <p>Festive print ads and social banners designed for luxury gold jewellery sales campaigns.</p>
+        </div>
+      </div>
+
+      <!-- PROJECT 3: MOHAN FURNITURE -->
+      <div class="portfolio-card">
+        <div class="portfolio-image-wrapper">
+          <img src="bifolder.png" alt="Mohan Furniture Brochure">
+        </div>
+        <div class="portfolio-info">
+          <div class="portfolio-category">Print & Collateral • Retail</div>
+          <h3>Mohan Furniture Bi-Fold Brochure</h3>
+          <p>Multi-page bi-fold catalog design showcasing bedroom, living, and dining room collections with sale offers.</p>
+        </div>
+      </div>
+
+      <!-- PROJECT 4: ARORA AGENCY -->
+      <div class="portfolio-card">
+        <div class="portfolio-image-wrapper">
+          <img src="arora banner.png" alt="Arora Marketing Banners">
+        </div>
+        <div class="portfolio-info">
+          <div class="portfolio-category">Corporate • Digital Agency</div>
+          <h3>Arora Digital Marketing Visuals</h3>
+          <p>High-impact promo banners and social creatives designed for agency growth and service promotion.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- CALL TO ACTION -->
+  <section class="cta-section" id="contact">
+    <div class="cta-container">
+      <h2>Need standout designs for <span class="gradient-text">your brand?</span></h2>
+      <p style="color: var(--text-muted); margin-bottom: 2rem;">Let's collaborate on your next campaign, brochure, or social media launch.</p>
+      <a href="mailto:contact@rupendudesign.com" class="btn btn-primary" style="padding: 1rem 2.5rem; font-size: 1rem;">Get in Touch</a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>&copy; 2026 Rupendu Design. All rights reserved. | Ideas • Visuals • Better Brands</p>
+  </footer>
+
+</body>
+</html>
